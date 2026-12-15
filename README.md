@@ -50,30 +50,6 @@ Gateway centralizado de identidade e acesso para meus projetos, com **OpenID Con
 
 # 💯 Projetos em destaque
 
-## 🤖 [A.I.P](https://github.com/bielxdh3/AIP)
-
-### Agentes Independentes Personalizáveis
-
-Plataforma local-first para agentes persistentes com identidade própria, memória, conversas, modelo e estado individual.
-
-<p>
-<img src="https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white"> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white"> <img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white"> <img src="https://img.shields.io/badge/Tauri-24C8DB?style=flat&logo=tauri&logoColor=white"> <img src="https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB"> <img src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white"> <img src="https://img.shields.io/badge/Ollama-111111?style=flat&logo=ollama&logoColor=white">
-</p>
-
----
-
-## ⚔️ [Prompt Arena](https://github.com/bielxdh3/Prompt-Arena)
-
-### Benchmark reproduzível para IA local
-
-Workspace desktop para benchmarks reproduzíveis e auditáveis, preservando configuração efetiva, outputs, hashes, histórico e evidências de avaliação. Suporta execução local com **Ollama, LM Studio e llama.cpp/GGUF**, além de provedores BYOK opcionais.
-
-<p>
-<img src="https://img.shields.io/badge/Rust-000000?style=flat&logo=rust&logoColor=white"> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white"> <img src="https://img.shields.io/badge/Tauri-24C8DB?style=flat&logo=tauri&logoColor=white"> <img src="https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB"> <img src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white"> <img src="https://img.shields.io/badge/Ollama-111111?style=flat&logo=ollama&logoColor=white"> <img src="https://img.shields.io/badge/LM%20Studio-local%20runtime-B8E6FF?style=flat"> <img src="https://img.shields.io/badge/llama.cpp-GGUF-AEEBC0?style=flat">
-</p>
-
----
-
 ## 🌌 [Frontier Models](https://github.com/bielxdh3/Frontiers-Models)
 
 ### Benchmarks auditáveis de modelos de fronteira
@@ -144,21 +120,9 @@ Cofre local para preservar, organizar, verificar e consultar backups do Gmail e 
 
 ---
 
-## ⚙️ [Dual Agents](https://github.com/bielxdh3/Dual-Agents)
-
-### Orquestração local de agentes de coding
-
-Orquestrador local que coordena um **Codex Architect** com um **Google Antigravity/Gemini Executor**, usando delegação estruturada, ciclos de correção e revisão final pelo Architect. Contas, papéis, permissões e contextos permanecem separados.
-
-<p>
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white"> <img src="https://img.shields.io/badge/Codex-Suportado-C8F7D4?style=flat"> <img src="https://img.shields.io/badge/Gemini-Suportado-4285F4?style=flat&logo=google&logoColor=white"> <img src="https://img.shields.io/badge/Local%20Orchestration-B8E6FF?style=flat">
-</p>
-
----
-
-# 🧪 Outros projetos
-
 ## 💰 [deManage](https://github.com/bielxdh3/demanage)
+
+### Gestão financeira pessoal
 
 Aplicação pessoal para gestão financeira, despesas, entradas, cartões, cofrinhos e acompanhamento do dinheiro ao longo do mês.
 
@@ -168,7 +132,7 @@ Aplicação pessoal para gestão financeira, despesas, entradas, cartões, cofri
 
 ---
 
-# 🩵 Áreas que mais me interessam
+# 💙 Áreas que mais me interessam
 
 ```text
 IA local          █████████████████████
