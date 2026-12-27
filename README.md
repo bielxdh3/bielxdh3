@@ -30,8 +30,6 @@ Many of them start with a simple question:
   <img src="./assets/commit-history.gif" alt="Animated cumulative contribution history" width="100%">
 </p>
 
-<sub>Automatically updated once a day. The animation traces the history from the first recorded contribution in 2026 to the current total using the profile contribution calendar. It includes private contributions when the workflow token permits, without publishing private repository names or details. A static SVG is also generated as a fallback, and automatic updates are made by <code>github-actions[bot]</code>.</sub>
-
 ---
 
 # 🛡 [Virki](https://github.com/bielxdh3/Virki)
@@ -155,8 +153,6 @@ Many start as small experiments and eventually grow into much more serious softw
     <img src="./assets/contribution-snake.svg" alt="Animated snake eating the GitHub contribution calendar" width="100%">
   </picture>
 </p>
-
-<sub>Updated daily alongside the contribution history using GitHub's rolling contribution calendar.</sub>
 
 ---
 
