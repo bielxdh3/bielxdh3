@@ -24,8 +24,8 @@ PURPLE = "#C8B6FF"
 AREA = "#273646"
 
 
-def format_pt(value: int) -> str:
-    return f"{value:,}".replace(",", ".")
+def format_en(value: int) -> str:
+    return f"{value:,}"
 
 
 def font(size: int, *, bold: bool = False):
@@ -72,9 +72,9 @@ def load_payload(path: Path) -> dict:
     payload = json.loads(path.read_text(encoding="utf-8"))
     series = payload.get("series") or []
     if not series:
-        raise RuntimeError("commit-history.json não contém série para animar.")
+        raise RuntimeError("commit-history.json contains no series to animate.")
     if int(series[-1]["total"]) != int(payload.get("total_contributions", -1)):
-        raise RuntimeError("O total final da série diverge de total_contributions.")
+        raise RuntimeError("The final series total does not match total_contributions.")
     return payload
 
 
@@ -117,15 +117,15 @@ def render_frame(payload: dict, progress: float) -> Image.Image:
 
     first_day = date.fromisoformat(str(series[0]["date"]))
     private_note = (
-        "repositórios privados permanecem anônimos"
+        "private repositories remain anonymous"
         if include_private
-        else "somente contribuições públicas visíveis"
+        else "public contributions only"
     )
 
-    draw.text((42, 18), "EVOLUÇÃO DAS CONTRIBUIÇÕES", font=FONT_TITLE, fill=TEXT)
+    draw.text((42, 18), "CONTRIBUTION HISTORY", font=FONT_TITLE, fill=TEXT)
     draw.text(
         (42, 49),
-        f"desde {first_day.strftime('%d/%m/%Y')} · {private_note}",
+        f"since {first_day.strftime('%b %d, %Y')} · {private_note}",
         font=FONT_SUB,
         fill=AXIS,
     )
@@ -137,7 +137,7 @@ def render_frame(payload: dict, progress: float) -> Image.Image:
         value = round(y_max - ratio * y_max)
         y = TOP + ratio * PLOT_H
         draw.line((LEFT, y, LEFT + PLOT_W, y), fill=GRID, width=1)
-        label = format_pt(value)
+        label = format_en(value)
         box = draw.textbbox((0, 0), label, font=FONT_AXIS)
         draw.text(
             (LEFT - 14 - (box[2] - box[0]), y - 5),
@@ -159,7 +159,7 @@ def render_frame(payload: dict, progress: float) -> Image.Image:
             continue
         used.add(idx)
         day = date.fromisoformat(str(series[idx]["date"]))
-        label = day.strftime("%d/%m/%y")
+        label = day.strftime("%Y-%m-%d")
         x = x_for(idx)
         box = draw.textbbox((0, 0), label, font=FONT_AXIS)
         draw.text(
@@ -216,13 +216,13 @@ def render_frame(payload: dict, progress: float) -> Image.Image:
         )
 
     draw.rectangle((620, 14, 782, 44), fill=BG)
-    text_right(draw, (780, 18), format_pt(round(current_total)), FONT_VALUE, CYAN)
+    text_right(draw, (780, 18), format_en(round(current_total)), FONT_VALUE, CYAN)
     return image
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Gera GIF animado do histórico de contribuições do perfil."
+        description="Generate an animated GIF of the profile contribution history."
     )
     parser.add_argument("--data", default="data/commit-history.json")
     parser.add_argument("--output", default="assets/commit-history.gif")
@@ -233,12 +233,12 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.frames < 12:
-        raise SystemExit("--frames precisa ser pelo menos 12.")
+        raise SystemExit("--frames must be at least 12.")
 
     payload = load_payload(Path(args.data))
-    # O primeiro frame é deliberadamente o estado atual completo. Isso faz com
-    # que previews estáticos, carregamento inicial e caches do GitHub mostrem o
-    # valor correto em vez de "0" antes da animação começar.
+    # The first frame deliberately shows the complete current state so static
+    # previews, initial loading, and GitHub caches show the correct total
+    # instead of "0" before the animation begins.
     frames = [render_frame(payload, 1.0)]
     for i in range(args.frames):
         linear = i / (args.frames - 1)
@@ -264,9 +264,9 @@ def main() -> None:
         disposal=2,
     )
     print(
-        f"GIF atualizado: {output} "
+        f"GIF updated: {output} "
         f"({output.stat().st_size / 1024:.1f} KiB, {len(indexed)} frames; "
-        f"primeiro frame = estado atual)"
+        f"first frame = current state)"
     )
 
 

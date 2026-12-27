@@ -20,7 +20,7 @@ COUNTING_START = date(2026, 1, 1)
 def clean_token(value: str) -> str:
     token = "".join(value.split())
     if any(ord(ch) < 33 or ord(ch) == 127 for ch in token):
-        raise RuntimeError("O token contém caracteres de controle inválidos.")
+        raise RuntimeError("The token contains invalid control characters.")
     return token
 
 
@@ -45,7 +45,7 @@ def api_json(token: str, url: str, *, data: dict | None = None):
         details = exc.read().decode("utf-8", errors="replace")
         raise RuntimeError(f"GitHub API HTTP {exc.code}: {details}") from exc
     except URLError as exc:
-        raise RuntimeError(f"Falha ao acessar a API do GitHub: {exc}") from exc
+        raise RuntimeError(f"Failed to access the GitHub API: {exc}") from exc
 
 
 def graphql(token: str, query: str, variables: dict) -> dict:
@@ -53,11 +53,11 @@ def graphql(token: str, query: str, variables: dict) -> dict:
     errors = body.get("errors") or []
     if errors:
         raise RuntimeError(
-            f"GitHub GraphQL retornou erros: {json.dumps(errors, ensure_ascii=False)}"
+            f"GitHub GraphQL returned errors: {json.dumps(errors, ensure_ascii=False)}"
         )
     data = body.get("data")
     if not isinstance(data, dict):
-        raise RuntimeError("Resposta GraphQL do GitHub sem campo data válido.")
+        raise RuntimeError("GitHub GraphQL response is missing a valid data field.")
     return data
 
 
@@ -66,7 +66,7 @@ def validate_private_token(token: str, expected_login: str) -> None:
     login = str(body.get("login", ""))
     if login.lower() != expected_login.lower():
         raise RuntimeError(
-            f"PROFILE_STATS_TOKEN pertence a @{login or 'desconhecido'}, não a @{expected_login}."
+            f"PROFILE_STATS_TOKEN belongs to @{login or 'unknown'}, not @{expected_login}."
         )
 
     scopes_header = headers.get("X-OAuth-Scopes", "")
@@ -74,8 +74,8 @@ def validate_private_token(token: str, expected_login: str) -> None:
     missing = {"repo", "read:user"} - scopes
     if missing:
         raise RuntimeError(
-            "PROFILE_STATS_TOKEN precisa ser PAT classic com repo e read:user. "
-            f"Faltando: {', '.join(sorted(missing))}."
+            "PROFILE_STATS_TOKEN must be a classic PAT with repo and read:user scopes. "
+            f"Missing: {', '.join(sorted(missing))}."
         )
 
 
@@ -110,7 +110,7 @@ def fetch_contribution_window(
     data = graphql(token, query, variables)
     user = data.get("user")
     if not user:
-        raise RuntimeError(f"Usuário @{login} não encontrado no GitHub.")
+        raise RuntimeError(f"User @{login} was not found on GitHub.")
 
     calendar = user["contributionsCollection"]["contributionCalendar"]
     expected_total = int(calendar["totalContributions"])
@@ -127,8 +127,8 @@ def fetch_contribution_window(
     observed_total = sum(daily.values())
     if observed_total != expected_total:
         raise RuntimeError(
-            "O total do calendário do perfil e a soma diária divergiram: "
-            f"total={expected_total}, dias={observed_total}."
+            "The profile calendar total and the sum of daily counts differ: "
+            f"total={expected_total}, days={observed_total}."
         )
 
     return daily, expected_total
@@ -155,7 +155,7 @@ def fetch_profile_contributions_since_2026(
         daily.update(period_daily)
 
     if sum(daily.values()) != total:
-        raise RuntimeError("Falha interna ao consolidar as contribuições desde 2026.")
+        raise RuntimeError("Internal error while consolidating contributions since 2026.")
 
     return daily, total, today
 
@@ -190,8 +190,8 @@ def fill_daily_series(
     return series, first_day
 
 
-def format_pt(value: int) -> str:
-    return f"{value:,}".replace(",", ".")
+def format_en(value: int) -> str:
+    return f"{value:,}"
 
 
 def render_svg(
@@ -254,7 +254,7 @@ def render_svg(
 
     grid = "\n".join(
         f'''  <line x1="{left}" y1="{y:.2f}" x2="{left + plot_w}" y2="{y:.2f}" stroke="#27303A" stroke-width="1"/>
-  <text x="{left - 14}" y="{y + 4:.2f}" text-anchor="end" class="axis">{format_pt(value)}</text>'''
+  <text x="{left - 14}" y="{y + 4:.2f}" text-anchor="end" class="axis">{format_en(value)}</text>'''
         for value, y in y_ticks
     )
 
@@ -262,7 +262,7 @@ def render_svg(
     for idx in x_tick_indices:
         day = date.fromisoformat(str(series[idx]["date"]))
         x_labels.append(
-            f'  <text x="{x_for(idx):.2f}" y="{top + plot_h + 34}" text-anchor="middle" class="axis">{day.strftime("%d/%m/%y")}</text>'
+            f'  <text x="{x_for(idx):.2f}" y="{top + plot_h + 34}" text-anchor="middle" class="axis">{day.strftime("%Y-%m-%d")}</text>'
         )
 
     line_markup = ""
@@ -275,16 +275,16 @@ def render_svg(
 
     first_date = series[0]["date"] if series else ""
     last_date = series[-1]["date"] if series else ""
-    first_label = date.fromisoformat(str(first_date)).strftime("%d/%m/%Y") if first_date else ""
+    first_label = date.fromisoformat(str(first_date)).strftime("%b %d, %Y") if first_date else ""
     private_note = (
-        "repositórios privados permanecem anônimos"
+        "private repositories remain anonymous"
         if include_private
-        else "somente contribuições públicas visíveis"
+        else "public contributions only"
     )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="title desc">
-  <title id="title">Evolução das contribuições de {login}</title>
-  <desc id="desc">Contribuições contabilizadas pelo perfil GitHub do primeiro registro de 2026, em {first_date}, até {last_date}. Total: {total}. {private_note}.</desc>
+  <title id="title">Contribution history for {login}</title>
+  <desc id="desc">GitHub profile contributions from the first recorded activity in 2026, on {first_date}, through {last_date}. Total: {total}. {private_note}.</desc>
   <defs>
     <linearGradient id="lineGradient" x1="0" x2="1">
       <stop offset="0%" stop-color="#B8E6FF"/>
@@ -305,9 +305,9 @@ def render_svg(
   </defs>
 
   <rect x="1" y="1" width="898" height="318" rx="18" fill="#0D1117" stroke="#30363D"/>
-  <text x="42" y="38" class="title">EVOLUÇÃO DAS CONTRIBUIÇÕES</text>
-  <text x="780" y="38" text-anchor="end" class="value">{format_pt(total)}</text>
-  <text x="42" y="60" class="subtitle">desde {first_label} · {private_note}</text>
+  <text x="42" y="38" class="title">CONTRIBUTION HISTORY</text>
+  <text x="780" y="38" text-anchor="end" class="value">{format_en(total)}</text>
+  <text x="42" y="60" class="subtitle">since {first_label} · {private_note}</text>
   <text x="780" y="60" text-anchor="end" class="small">@{login}</text>
 
 {grid}
@@ -320,7 +320,7 @@ def render_svg(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Atualiza o gráfico de contribuições a partir da primeira contribuição de 2026."
+        description="Update the contribution graph from the first contribution in 2026."
     )
     parser.add_argument("--user", default=os.environ.get("PROFILE_USER", "bielxdh3"))
     parser.add_argument("--svg", default="assets/commit-history.svg")
@@ -337,7 +337,7 @@ def main() -> None:
     elif workflow_token:
         token = workflow_token
     else:
-        raise SystemExit("Defina GITHUB_TOKEN ou PROFILE_STATS_TOKEN.")
+        raise SystemExit("Set GITHUB_TOKEN or PROFILE_STATS_TOKEN.")
 
     daily_counts, github_total, window_end = fetch_profile_contributions_since_2026(
         token, args.user
@@ -346,7 +346,7 @@ def main() -> None:
 
     if series and int(series[-1]["total"]) != github_total:
         raise RuntimeError(
-            f"O acumulado final ({series[-1]['total']}) não corresponde ao total desde 2026 ({github_total})."
+            f"The final cumulative count ({series[-1]['total']}) does not match the total since 2026 ({github_total})."
         )
 
     payload = {
@@ -379,9 +379,9 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
-    first_text = first_day.strftime("%d/%m/%Y") if first_day else "nenhuma contribuição"
+    first_text = first_day.strftime("%b %d, %Y") if first_day else "no contributions"
     print(
-        f"Atualizado: {format_pt(github_total)} contribuições; gráfico iniciado em {first_text}."
+        f"Updated: {format_en(github_total)} contributions; graph begins on {first_text}."
     )
 
 
