@@ -2,10 +2,10 @@
   
 ### G̷̦̭̣̮̳̤̯̐̔̓͛̿̏a̴͔̤̅̍̄̈́̒͐̚b̵̡͇̤̻̖̏r̴̪̼̤̤̗̝̱͂̀͗͋͆i̵̧̺̳̬͉̦̲͛̽͝é̴͖̹͕͎̮̰̍́́l̸͎͖̩͈͕͋͆́
 
-### Building local AI, experimental software, and tools I wish existed.
+### Building security-focused software, local AI, and experimental tools I wish existed.
 
 <p>
-<img src="https://img.shields.io/badge/Local%20AI-B8E6FF?style=flat&labelColor=B8E6FF&color=B8E6FF"> <img src="https://img.shields.io/badge/Self--hosted-9ED8FA?style=flat&labelColor=9ED8FA&color=9ED8FA"> <img src="https://img.shields.io/badge/Experiments-AEEBC0?style=flat&labelColor=AEEBC0&color=AEEBC0">
+<img src="https://img.shields.io/badge/Security-C8F7D4?style=flat&labelColor=C8F7D4&color=C8F7D4"> <img src="https://img.shields.io/badge/Local%20AI-B8E6FF?style=flat&labelColor=B8E6FF&color=B8E6FF"> <img src="https://img.shields.io/badge/Self--hosted-9ED8FA?style=flat&labelColor=9ED8FA&color=9ED8FA"> <img src="https://img.shields.io/badge/Experiments-AEEBC0?style=flat&labelColor=AEEBC0&color=AEEBC0">
 </p>
 
 <p>
@@ -16,11 +16,11 @@
 
 <br>
 
-My projects focus on **local AI, privacy, building my own applications, self-hosted infrastructure, and experimentation**.
+My projects focus on **security, local AI, privacy, building my own applications, self-hosted infrastructure, and experimentation**.
 
 Many of them start with a simple question:
 
-> 🩵 **How much of this can we truly own, run locally, and control instead of relying on yet another cloud service?**
+> 🩵 **How much of this can we truly own, run locally, and secure on our own terms, instead of relying on yet another cloud service?**
 
 ---
 
@@ -36,9 +36,9 @@ Many of them start with a simple question:
 
 > ### 🔒 My flagship project and the identity core of my ecosystem
 >
-> **Identity · security · authentication · project integration**
+> **Identity · Zero Trust · security · authentication · project integration**
 
-A centralized identity and access gateway for my projects, featuring **OpenID Connect, SSO, MFA, passkeys, access permissions, and security auditing**. Each integrated application maintains its own sessions and internal permissions.
+A centralized identity and access gateway for my projects, guided by **Zero Trust principles**, featuring **OpenID Connect, SSO, MFA, passkeys, access permissions, and security auditing**. Each integrated application maintains its own sessions and internal permissions.
 
 <p>
 <img src="https://img.shields.io/badge/STATUS-PUBLIC%20REPOSITORY-B8E6FF?style=flat"> <img src="https://img.shields.io/badge/PROJECT-FLAGSHIP-C8F7D4?style=flat"> <img src="https://img.shields.io/badge/OIDC-7C3AED?style=flat"> <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white"> <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white"> <img src="https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white">
@@ -98,7 +98,7 @@ A project in development that turns Telegram storage into a Windows file drive, 
 
 A private-network file management system with users, permissions, versioning, sharing, backups, synchronization, and storage integrations.
 
-**In development:** experimental encryption features do not make the system suitable for public exposure or production use without a security review.
+**In development:** Root.ark includes an experimental, opt-in **Zero-Knowledge v1** mode for protected content, with client-held encryption keys. These features do not make the system suitable for public exposure or production use without a security review.
 
 <p>
 <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=000000"> <img src="https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white"> <img src="https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white"> <img src="https://img.shields.io/badge/SQLite-003B57?style=flat&logo=sqlite&logoColor=white"> <img src="https://img.shields.io/badge/Self--Hosted-B8E6FF?style=flat">
@@ -133,12 +133,13 @@ A personal application for managing finances, expenses, income, cards, savings g
 # 💙 What I’m most interested in
 
 ```text
+Security          ███████████████████████
 Local AI          █████████████████████
 Self-hosting      ████████████████████
 Experiments       ███████████████████
 ```
 
-I especially enjoy building projects where **data, state, and execution remain explicit and under the user’s control**.
+I especially enjoy building security-conscious projects where **data, state, and execution remain explicit and under the user’s control**.
 
 Many start as small experiments and eventually grow into much more serious software than they were ever meant to be. 😅
 
