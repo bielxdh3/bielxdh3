@@ -54,14 +54,14 @@ A centralized identity and access gateway for my projects, guided by **Zero Trus
 
 An archive of complete benchmarks with **exact prompts, pinned provenance, snapshots, evidence, scorecards, and reproducible comparisons**.
 
-Current benchmarks include **Racing-bench V4.0** and **Orbitarium-bench**, with playable versions, verifiable source code, and provenance records. Current and historical runs are organized in the repository and on the [comparison site](https://frontier-models-ui.vercel.app/).
+Current benchmark editions are **Racing-bench V4.0** and **Orbitarium-bench V3**, with playable projects, verifiable source code, and provenance records. Earlier reference runs, open-weight leaders, and non-frontier runs are identified separately in the repository and on the [comparison site](https://frontier-models-ui.vercel.app/).
 
 <p>
-<img src="https://img.shields.io/badge/Benchmark-Racing%20V4.0-7C3AED?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20MAX-8B5CF6?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20Persistent-A78BFA?style=flat"> <img src="https://img.shields.io/badge/Fable-5.2-D97706?style=flat"> <img src="https://img.shields.io/badge/Kimi-K3.1%20Pro-0D9488?style=flat"> <img src="https://img.shields.io/badge/Opus-5.5-D97706?style=flat"> <img src="https://img.shields.io/badge/GPT--6.2-Sol-A78BFA?style=flat"> <img src="https://img.shields.io/badge/Gemini%204-Neon-2563EB?style=flat">
+<img src="https://img.shields.io/badge/Benchmark-Racing%20V4.0-7C3AED?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20MAX-8B5CF6?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20Persistent-A78BFA?style=flat"> <img src="https://img.shields.io/badge/Opus-5.6-D97706?style=flat"> <img src="https://img.shields.io/badge/Sonnet-5.6-D97706?style=flat"> <img src="https://img.shields.io/badge/Fable-5.2-D97706?style=flat"> <img src="https://img.shields.io/badge/GPT--6.2-Sol%20(V3.5)-A78BFA?style=flat"> <img src="https://img.shields.io/badge/Gemini%204-Neon%20(V3.5)-2563EB?style=flat"> <img src="https://img.shields.io/badge/Open--weight%20leader-Kimi%20K3.1%20Pro-0D9488?style=flat">
 </p>
 
 <p>
-<img src="https://img.shields.io/badge/Benchmark-Orbitarium%20V2-7C3AED?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20MAX-8B5CF6?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20Persistent-A78BFA?style=flat"> <img src="https://img.shields.io/badge/Fable-5.2-D97706?style=flat"> <img src="https://img.shields.io/badge/Grok-4.7-111111?style=flat"> <img src="https://img.shields.io/badge/GPT--6.1-Sol-A78BFA?style=flat"> <img src="https://img.shields.io/badge/Gemini%204-Argon-2563EB?style=flat">
+<img src="https://img.shields.io/badge/Benchmark-Orbitarium%20V3-7C3AED?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20MAX-8B5CF6?style=flat"> <img src="https://img.shields.io/badge/GPT--6.3-Astra%20Persistent-A78BFA?style=flat"> <img src="https://img.shields.io/badge/Opus-5.6-D97706?style=flat"> <img src="https://img.shields.io/badge/Sonnet-5.6-D97706?style=flat"> <img src="https://img.shields.io/badge/Fable-5.2%20(reference)-D97706?style=flat"> <img src="https://img.shields.io/badge/Gemini%204-Argon%20(reference)-2563EB?style=flat"> <img src="https://img.shields.io/badge/Non--frontier-Grok%204.7%20(V3)-111111?style=flat">
 </p>
 
 ---
